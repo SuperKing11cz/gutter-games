@@ -1,0 +1,7 @@
+// real camera path with Chrome's fake device: opens, loads tracker, reaches check, then injected people
+module.exports=async({ev,shot,sleep,send})=>{await sleep(300);await ev(`PARTY.cfg.n=2;PARTY.cfg.len=0;PARTY.cfg.pick=11;document.getElementById('start').click()`);let s;for(let i=0;i<120;i++){s=await ev('PARTY.state');if(s==='check'||!(await ev('document.getElementById("err").hidden')))break;await sleep(400)}
+console.log(s,await ev('Cam.kind'),await ev('document.getElementById("err").textContent'));await sleep(1500);
+const man=up=>`(()=>{const asp=16/9;Cam.poses([.27,.72].map((c,i)=>Body.make(${up}?handsOf('RUP'):handsOf('T')).map(([x,y],j)=>[1-(c*asp+x*.13)/asp,.4+y*.13,.95])),asp,performance.now())})()`;
+await ev(`Cam.live=false;window.up=false;setInterval(()=>{${man('window.up')}},40)`);await sleep(900);await shot('g_check.png');await ev('up=true');await sleep(1200);console.log(await ev('PARTY.state'));await ev('up=false');await sleep(1800);await shot('g_howcam.png');await ev('up=true');
+let ok;for(let j=0;j<100&&!ok;j++){await sleep(250);ok=await ev(`(()=>{const w=PARTY.frameEl&&PARTY.frameEl.contentWindow;return !!(w&&w.KART&&['count','race'].includes(w.KART.state))})()`)}
+await ev('up=false');await sleep(600);console.log('kart cam',ok,await ev(`JSON.stringify(PARTY.frameEl.contentWindow.KART.Input.players.map(p=>[p.c,!!p.pose,PARTY.frameEl.contentWindow.KART.Input.lost(p)]))`));await shot('g_kartcam.png');await ev('document.getElementById("quit").click()');console.log(await ev('PARTY.state+" "+!!PARTY.frameEl+" "+Cam.stream'))};

@@ -1,0 +1,2 @@
+// screenshots only: usage L=0,7
+const pre=require('./gpre.js');module.exports=async({ev,shot,sleep})=>{await sleep(300);await ev(pre(0,0));for(const k of process.env.L.split(',')){await ev(`document.getElementById('quit').click();PARTY.cfg.pick=${k};document.getElementById('start').click();PARTY.ps[0].b.kind='bot';PARTY.count();sim(181);sim(800,()=>PARTY.state!=='play'${k==='0'?"||PARTY.game.mode==='look'":''});PARTY.paint()`);await shot('n_'+k+'.png')}};

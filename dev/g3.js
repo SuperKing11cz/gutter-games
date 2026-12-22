@@ -1,0 +1,11 @@
+// whole party of 12 incl. the kart race, then the ceremony
+const pre=require('./gpre.js');module.exports=async({ev,shot,sleep})=>{await sleep(300);await ev(pre(12,0));if(process.env.SHORT)await ev(`PARTY.cup.list=[PARTY.GAMES[11],PARTY.GAMES[10]]`);const N=await ev('PARTY.cup.list.length');
+await ev(`PARTY.ps[0].b.kind='bot';sim(170);PARTY.paint()`);await shot('g_spin.png');
+for(let i=0;i<N;i++){await ev(`sim(400,()=>PARTY.state==='how')`);const id=await ev('PARTY.cup.list[PARTY.cup.k].id');
+ if(id==='kart'){await ev('sim(60);PARTY.paint()');await shot('g_karthow.png');await ev(`PARTY.ps[0].b.kind='arrows'`);await ev('PARTY.count()');let ok=false;for(let j=0;j<120&&!ok;j++){await sleep(250);ok=await ev(`(()=>{const w=PARTY.frameEl&&PARTY.frameEl.contentWindow;return !!(w&&w.KART&&['count','race'].includes(w.KART.state))})()`)}
+  console.log('kart started',ok,await ev(`JSON.stringify([PARTY.frameEl.contentWindow.KART.karts.map(k=>k.human),PARTY.frameEl.contentWindow.KART.track.def.name])`));await sleep(1500);await shot('g_kart.png');
+  await ev(`(()=>{const w=PARTY.frameEl.contentWindow,K=w.KART;w.requestAnimationFrame=()=>0;const r=K.gl.render;K.gl.render=()=>{};K.Input.players[0].c='cam';for(let i=0;i<14000&&K.state!=='done';i++){if(K.state==='race'&&K.clock>5&&!window.jumped){window.jumped=1;K.karts[0].lap=3;K.karts[0].idx=K.track.n-3;K.track.at(K.track.n-3,0,K.karts[0].pos);K.karts[0].h=K.track.heading(-3)}K.frame(1/60)}K.gl.render=r;window.ks=K.state})()`);
+  for(let j=0;j<40&&await ev('PARTY.state')!=='result';j++)await sleep(150);console.log('kart',await ev('ks'),await ev('JSON.stringify([PARTY.state,PARTY.res.labels,!!PARTY.frameEl])'));await ev(`PARTY.ps[0].b.kind='bot'`)}
+ else await ev(`PARTY.count();sim(9000,()=>PARTY.state==='result')`);
+ console.log(id,await ev('JSON.stringify([PARTY.res.got,PARTY.cup.pts,PARTY.res.final])'));if(i===N-1){await ev('sim(200);PARTY.paint()');await shot('g_final.png')}await ev('PARTY.next()')}
+await ev('sim(700);PARTY.paint()');await shot('g_cup.png');console.log(await ev('JSON.stringify([PARTY.state,PARTY.party.n,PARTY.party.order])'));await ev('PARTY.next()');console.log(await ev('PARTY.state+JSON.stringify(PARTY.cup.pts)'));await ev('document.getElementById("quit").click()');console.log(await ev('PARTY.state'))};

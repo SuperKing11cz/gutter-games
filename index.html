@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gutter Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#b5382a;--ink:#1c1a17;--card:#c79a62;--butter:#ffb52e;--paper:#ece4d0}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden}[hidden]{display:none!important}
+body{background:#15181d;color:var(--ink);font:500 17px/1.4 Barlow,system-ui,sans-serif}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#kart{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:4}
+h1,button{font-family:"Permanent Marker",Barlow,system-ui,sans-serif;font-weight:400}
+button,select,input{font-size:16px;min-height:42px;border:0;border-radius:4px;color:var(--ink)}button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1f7fd1;outline-offset:2px}
+.big{background:var(--butter);padding:10px 28px;font-size:23px;box-shadow:0 4px 0 var(--ink)}.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.big:disabled{opacity:.6}
+#lobby{position:fixed;inset:0;z-index:5;display:grid;align-items:safe center;padding:16px clamp(14px,4vw,56px);overflow:auto}
+.card{background:repeating-linear-gradient(90deg,#0000 0 9px,#0000000d 9px 11px),var(--card);width:min(100%,520px);border-radius:4px;overflow:hidden;box-shadow:0 18px 40px #000a}
+.card header{background:#24272a;color:var(--paper);padding:18px 24px}h1{margin:0;font-size:clamp(30px,4.4vw,42px);line-height:1;text-shadow:0 3px 0 #0008}header p{margin:8px 0 0;font-size:16px}
+.card section{padding:16px 24px 20px;display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center}.row>span{flex:0 0 64px;font-weight:700}
+.seg{display:flex;gap:6px;flex:1}.seg button{flex:1;background:var(--paper);padding:0 6px}.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+#picks{display:grid;grid-template-columns:repeat(3,1fr)}#picks button{font-size:14px}
+#who{display:grid;gap:6px}#who div{display:flex;gap:8px;align-items:center}#who i{flex:0 0 14px;height:14px;border-radius:50%}#who input{flex:1;background:var(--paper);padding:0 12px;font:700 16px Barlow,sans-serif}#who select{flex:0 0 112px;background:var(--paper);font:700 16px Barlow,sans-serif;padding:0 8px}
+.note{font-size:14px;margin:0}#err{background:var(--paper);border-radius:4px;padding:10px 14px;margin:0;font-size:15px}
+.corner{position:fixed;top:12px;right:12px;z-index:9;display:flex;gap:8px}.corner button{background:var(--card);padding:0 14px;font-size:15px}
+#go{position:fixed;left:16px;top:12px;z-index:8}
+body.turned{position:absolute;left:0;top:0;transform-origin:0 0;transform:translateX(var(--tx)) rotate(90deg)}
+.small .corner button{font-size:12px;min-height:34px;padding:0 9px}.small .corner{top:6px;right:6px;gap:5px}.small #go{font-size:15px;min-height:36px;padding:4px 14px;left:6px;top:6px}.small .card header{padding:12px 18px}.small .card section{padding:12px 18px;gap:9px}
+@media(max-width:760px){#lobby{align-items:safe end;padding-top:64px}#picks{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<canvas id="stage" role="img" aria-label="Game stage"></canvas>
+<div class="corner"><button id="quit" hidden>Quit</button><button id="sound" aria-pressed="true">Sound on</button><button id="turn" aria-pressed="false" hidden>Play sideways</button><button id="full">Full screen</button></div>
+<button id="go" class="big" hidden></button>
+<main id="lobby"><div class="card"><header><h1>Gutter Games</h1><p>Twelve daft webcam games, one champion, no fixed address.</p></header><section>
+<div class="row"><span>Players</span><div class="seg" id="num"></div></div>
+<div id="who"></div>
+<div class="row"><span>Party</span><div class="seg" id="len"></div></div>
+<div class="seg" id="picks" hidden></div>
+<div class="row"><span>Rivals</span><div class="seg" id="lvl"></div></div>
+<div class="row"><span>Heads</span><div class="seg" id="face"></div></div>
+<p id="err" role="status" hidden></p>
+<div class="row"><button class="big" id="start" disabled>Loading</button></div>
+<p class="note">Rivals fill the empty places. Video is processed on this device and never sent or saved.</p>
+</section></div></main>
+<video id="vid" playsinline muted style="position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
+<script src="js/body.js"></script><script src="js/art.js"></script><script src="js/sound.js"></script><script src="js/voice.js"></script>
+<script src="js/games/base.js"></script>
+<script src="js/games/sneak.js"></script><script src="js/games/dumpster.js"></script><script src="js/games/bouncer.js"></script><script src="js/games/pigeon.js"></script><script src="js/games/fight.js"></script><script src="js/games/busker.js"></script><script src="js/games/wall.js"></script><script src="js/games/pump.js"></script><script src="js/games/walk.js"></script><script src="js/games/dodge.js"></script><script src="js/games/draw.js"></script>
+<script src="js/cup.js"></script><script src="js/main.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+// everyone on a fake webcam: noisy, late, 25 fps, different builds
+const pre=require('./gpre.js'),L=process.env.L.split(',').map(Number);module.exports=async({ev,shot,sleep})=>{await sleep(300);await ev(pre(0,L[0]));
+await ev(`window.fake=()=>{Clock.ms+=20;const g=PARTY.game,H=PARTY.ps.map(p=>new Body('bot')),arm=[.85,1,1.12,.95],U=[.075,.09,.1,.085];let q=[],next=0;const N=()=>(Math.random()+Math.random()+Math.random()-1.5)*.0045;
+ PARTY.ps.forEach(p=>{p.b.kind='cam';p.b.seen=-1e9});Cam.bodies=PARTY.ps.map(p=>p.b);window.feed=()=>{H.forEach((h,i)=>{PARTY.state==='play'?g.think({...PARTY.ps[i],b:h},1/60):strike(h,PARTY.state==='count'?'UP':'');h.drive(1/60)});
+ if(Clock.ms>=next){next=Clock.ms+40;const asp=16/9;q.push([Clock.ms+110,H.map((h,i)=>{const P=h.hist[h.hist.length-1].P;const cx=(i+.5)/4*asp;return P.map(([x,y],j)=>{let X=x,Y=y;if(j>2&&j<7){const s=P[j%2?1:2];X=s[0]+(x-s[0])*arm[i];Y=s[1]+(y-s[1])*arm[i]}return[1-(cx+X*U[i]+N())/asp,.35+Y*U[i]+N(),j>6?.4:.95]})}).sort(()=>Math.random()-.5)])}
+ while(q.length&&q[0][0]<=Clock.ms)Cam.poses(q.shift()[1],16/9,Clock.ms)}}`);
+for(const k of L){const id=await ev(`PARTY.GAMES[${k}].id`);for(let r=0;r<3;r++){console.log(id,await ev(`(()=>{document.getElementById('quit').click();PARTY.cfg.pick=${k};PARTY.cfg.lvl=1;document.getElementById('start').click();PARTY.count();fake();let n=0,m=[];while(PARTY.state!=='result'&&n++<8000){feed();PARTY.frame(1/60)}return JSON.stringify([PARTY.state,+PARTY.game.t.toFixed(1),PARTY.res&&PARTY.res.labels])})()`))}}};
